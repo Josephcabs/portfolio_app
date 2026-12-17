@@ -72,6 +72,7 @@ const roles: Role[] = [
       "Helped more than 40 learners across two cohorts with programming fundamentals, data structures, algorithms, and working through technical problems.",
       "Moved between individual externship projects to help students debug, make sense of unfamiliar code, and keep going.",
       "Created Code Combat, an interactive session where students talk through algorithms and get better at explaining their thinking.",
+      "Some of the students I supported went on to engineering and technology jobs at JPMorgan Chase, Exelon, and other companies.",
       "Came back on contract in December 2026 to work on applications that support the organization's internal operations and community work.",
     ],
   },

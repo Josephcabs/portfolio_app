@@ -28,6 +28,19 @@
     @apply font-semibold text-accent-text underline decoration-2 underline-offset-4 hover:text-chalk;
   }
 
+  .demo-button,
+  .demo-button-quiet {
+    @apply px-5 py-2.5 font-bold hover:bg-chalk hover:text-black disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .demo-button {
+    @apply bg-accent text-on-accent;
+  }
+
+  .demo-button-quiet {
+    @apply bg-black text-chalk;
+  }
+
   .shell {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
