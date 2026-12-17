@@ -20,8 +20,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio for Joseph Caballero",
-  description: "Made by Joseph Caballero",
+  title: "Joseph Caballero | Software Engineer & Founding Engineer",
+  description:
+    "Full-stack software engineer and founding engineer building reliable applications across enterprise banking, government, healthcare, and procurement.",
 };
 
 export default function RootLayout({

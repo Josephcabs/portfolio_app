@@ -11,6 +11,46 @@ import {
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
+const skills = [
+  { area: "Languages", items: "TypeScript, JavaScript, Java, SQL" },
+  { area: "Frontend", items: "React, Next.js (App Router), Vite" },
+  {
+    area: "Backend & integrations",
+    items:
+      "Spring Boot, REST APIs, tRPC, WebSockets, third-party API integrations",
+  },
+  { area: "Data", items: "PostgreSQL, MongoDB, Prisma, Supabase" },
+  {
+    area: "Identity & payments",
+    items: "Clerk, authentication and authorization, Stripe Connect",
+  },
+  {
+    area: "Infrastructure & delivery",
+    items:
+      "Cloud infrastructure, CI/CD, dependency management, version upgrades, observability, Dynatrace",
+  },
+  {
+    area: "Quality engineering",
+    items:
+      "Cypress, end-to-end testing, load testing, PR review and release validation",
+  },
+  {
+    area: "Enterprise platforms",
+    items: "ServiceNow, ITSM, workflow automation, business rules",
+  },
+  {
+    area: "Engineering leadership",
+    items:
+      "Technical hiring, product roadmap input, mentoring, onboarding, stakeholder collaboration, Scrum",
+  },
+];
+
+const training = [
+  "Certified ScrumMaster (CSM), Scrum Alliance, 2024–2026",
+  "HackerRank Java (Basic)",
+  "Code Differently: 20-week software engineering bootcamp",
+];
+
 export default function About() {
   const [isVisible, setIsVisible] = useState(false);
   const router = useRouter();
@@ -47,7 +87,7 @@ export default function About() {
             "--darker-color": opposingColor,
           } as React.CSSProperties
         }
-        className="flex flex-col items-center justify-center text-[#666]"
+        className="flex flex-col items-center justify-center text-[#a3a3a3]"
       >
         <h1
           style={
@@ -66,10 +106,10 @@ export default function About() {
         >
           Back to terminal
         </button>
-        <div className="flex flex-col items-center justify-center text-[#666]">
+        <div className="flex flex-col items-center justify-center text-[#a3a3a3]">
           <div className="flex flex-col items-center justify-center pb-5 w-[90%] sm:w-[80%] md:w-[60%] ">
             <Card
-              sx={{ color: "#666", backgroundColor: "#171717" }}
+              sx={{ color: "#a3a3a3", backgroundColor: "#171717" }}
               className="transition-all duration-300 border-2 border-transparent hover:border-dynamic hover:shadow-lg hover:shadow-dynamic"
             >
               <CardMedia
@@ -80,14 +120,56 @@ export default function About() {
               <CardContent>
                 <Typography
                   gutterBottom
-                  component="p"
-                  className="text-center text-1xl md:font-bold md:text-2xl"
+                  component="div"
+                  className="text-center !text-xl md:!font-bold md:!text-2xl"
                 >
-                  I am a boxer in training, I am resilient and I am hard working
-                  when achieving personal goals. This lead me to improve my
-                  skills and to become a better version of myself. I am
-                  passionate about my work and I am always looking for new
-                  challenges.
+                  <p>
+                    I&apos;m Joseph Caballero, a software engineer who enjoys
+                    taking ownership of complex technical problems and turning
+                    business needs into practical software.
+                  </p>
+                  <div className="mt-6 text-left space-y-4 text-xl font-normal md:text-2xl">
+                    <p>
+                      My experience spans building a startup platform from
+                      scratch, modernizing enterprise systems, automating
+                      government workflows, and supporting production healthcare
+                      applications. I also invest in the people behind the
+                      technology, having mentored aspiring engineers, developed
+                      programming workshops, and contributed to technical hiring
+                      and product direction.
+                    </p>
+                    <div className="space-y-2">
+                      <h2 className="font-bold text-dynamic">
+                        Technical skills
+                      </h2>
+                      <ul className="list-disc space-y-2 px-5">
+                        {skills.map(({ area, items }) => (
+                          <li key={area}>
+                            <span className="font-bold">{area}:</span> {items}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="space-y-2">
+                      <h2 className="font-bold text-dynamic">
+                        Training & certifications
+                      </h2>
+                      <ul className="list-disc space-y-2 px-5">
+                        {training.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="space-y-2">
+                      <h2 className="font-bold text-dynamic">
+                        Outside of work
+                      </h2>
+                      <p>
+                        Boxing and strength training keep me calm under pressure
+                        and disciplined in engineering.
+                      </p>
+                    </div>
+                  </div>
                 </Typography>
               </CardContent>
               <CardActions className="flex justify-center">
@@ -103,7 +185,7 @@ export default function About() {
     hover:px-4
     hover:bg-opacity-80 
     hover:text-opacity-100"
-                  sx={{ fontSize: "1rem", color: "#666" }}
+                  sx={{ fontSize: "1rem", color: "#a3a3a3" }}
                 >
                   View My Favorite Fight
                 </Button>
@@ -116,7 +198,7 @@ export default function About() {
         <button
           id="back-to-top"
           onClick={scrollToTop}
-          className="fixed bottom-0 right-0 text-1xl text-[#666] w-auto transition-all duration-500 hover:text-darker hover:bg-dynamic font-bold hover:bg-opacity-80 
+          className="fixed bottom-0 right-0 text-1xl text-[#a3a3a3] w-auto transition-all duration-500 hover:text-darker hover:bg-dynamic font-bold hover:bg-opacity-80 
     hover:text-opacity-100 
     antialiased 
     overflow-hidden 

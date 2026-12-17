@@ -45,7 +45,7 @@ export default function Links() {
     border-transparent
     hover:text-darker
     no-underline 
-    text-[#666] 
+    text-[#a3a3a3] 
     antialiased 
     overflow-hidden 
     duration-500 
@@ -80,7 +80,7 @@ export default function Links() {
     border-transparent
     hover:text-darker
     no-underline 
-    text-[#666] 
+    text-[#a3a3a3] 
     antialiased 
     overflow-hidden 
     duration-500 
@@ -110,7 +110,7 @@ export default function Links() {
     hover:bg-[#8a0303]
     hover:text-[#8a0303]
     no-underline 
-    text-[#666] 
+    text-[#a3a3a3] 
     antialiased 
     overflow-hidden 
     duration-500 
@@ -140,7 +140,7 @@ export default function Links() {
     border-transparent
     hover:text-darker
     no-underline 
-    text-[#666] 
+    text-[#a3a3a3] 
     antialiased 
     overflow-hidden 
     duration-500 
@@ -157,7 +157,7 @@ bg-[length:200%_200%]
                 setLoading(false);
               }}
             >
-              Repositories
+              Projects
             </button>
             <button
               style={
@@ -175,7 +175,7 @@ bg-[length:200%_200%]
     border-transparent
     hover:text-darker
     no-underline 
-    text-[#666] 
+    text-[#a3a3a3] 
     antialiased 
     overflow-hidden 
     duration-500 

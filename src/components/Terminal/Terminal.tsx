@@ -123,7 +123,7 @@ const Terminal = () => {
 
         case "about":
           newMessages.push(
-            "I am a full-stack developer with experience in Java and JavaScript. Would you like to know more about me? y/n",
+            "I’m Joseph Caballero, a full-stack software engineer and founding engineer working across banking, government, healthcare, and procurement. Want the highlights? y/n",
           );
           setLastCommand("about");
           setRoute("about");
@@ -131,7 +131,7 @@ const Terminal = () => {
 
         case "projects":
           newMessages.push(
-            "I've worked on multiple projects in group environments. Would you like to know more about my projects? y/n",
+            "From a live procurement platform to retiring 30,000 ServiceNow articles with automation. Curious about the work? y/n",
           );
           setLastCommand("repos");
           setRoute("repos");
@@ -139,7 +139,7 @@ const Terminal = () => {
 
         case "contact":
           newMessages.push(
-            "You can find me on LinkedIn. Would you like to know more about ways to connect? y/n",
+            "Let’s connect about engineering roles, product work, or mentoring. Want contact options? y/n",
           );
           setLastCommand("contact");
           setRoute("contact");
@@ -147,7 +147,7 @@ const Terminal = () => {
 
         case "experience":
           newMessages.push(
-            "I have a short yet extensive experience in the coding field. Would you like to know more about my experience? y/n",
+            "Software Engineer at JPMorgan Chase, Founding Engineer at Arplans, plus healthcare, government, and teaching. Want the details? y/n",
           );
           setLastCommand("experience");
           setRoute("experience");

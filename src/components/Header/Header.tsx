@@ -16,7 +16,7 @@ export default function Header() {
         }
         className="text-4xl font-extrabold bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow"
       >
-        Portfolio for Joseph Caballero
+        Joseph Caballero — Software Engineer & Founding Engineer
       </h1>
     </>
   );

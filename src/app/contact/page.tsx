@@ -47,7 +47,7 @@ export default function Contact() {
             "--darker-color": opposingColor,
           } as React.CSSProperties
         }
-        className="flex flex-col items-center justify-center text-[#666]"
+        className="flex flex-col items-center justify-center text-[#a3a3a3]"
       >
         <h1
           style={
@@ -69,7 +69,7 @@ export default function Contact() {
         <div className="w-[90%] sm:w-[80%] md:w-[60%] flex justify-center text-4xl pb-5">
           <Card
             sx={{
-              color: "#666",
+              color: "#a3a3a3",
               backgroundColor: "#171717",
             }}
             className="transition-all duration-300 border-2 border-transparent hover:border-dynamic hover:shadow-lg hover:shadow-dynamic"
@@ -93,12 +93,13 @@ export default function Contact() {
               <Typography
                 gutterBottom
                 component="p"
-                className="text-2xl font-bold text-center"
+                className="!text-xl !font-bold text-center md:!text-2xl"
               >
-                This is my linkedin, where you can find more about me, my
-                interests, and connections.
+                Software engineer and founding engineer. Reach out about
+                engineering roles, product work, or mentoring.
                 <br />
-                <br />I hope to connect with you soon.
+                <br />
+                LinkedIn is the best place to connect.
               </Typography>
             </CardContent>
             <CardActions className="flex justify-center">
@@ -114,7 +115,7 @@ export default function Contact() {
     hover:px-4
     hover:bg-opacity-80 
     hover:text-opacity-100"
-                sx={{ fontSize: "1rem", color: "#666" }}
+                sx={{ fontSize: "1rem", color: "#a3a3a3" }}
               >
                 View My LinkedIn
               </Button>
@@ -125,7 +126,7 @@ export default function Contact() {
         <div className="w-[90%] sm:w-[80%] md:w-[60%] flex justify-center text-4xl pb-5">
           <Card
             sx={{
-              color: "#666",
+              color: "#a3a3a3",
               backgroundColor: "#171717",
             }}
             className="transition-all duration-300 border-2 border-transparent hover:border-dynamic hover:shadow-lg hover:shadow-dynamic"
@@ -149,11 +150,10 @@ export default function Contact() {
               <Typography
                 gutterBottom
                 component="p"
-                className="text-2xl font-bold text-center"
+                className="!text-xl !font-bold text-center md:!text-2xl"
               >
-                This is my email
-                <br />
-                Feel free to contact me anytime.
+                Prefer email? Send me a note about a role, a project, or
+                mentoring.
               </Typography>
             </CardContent>
             <CardActions className="flex justify-center">
@@ -169,7 +169,7 @@ export default function Contact() {
     hover:px-4
     hover:bg-opacity-80 
     hover:text-opacity-100"
-                sx={{ fontSize: "1rem", color: "#666" }}
+                sx={{ fontSize: "1rem", color: "#a3a3a3" }}
               >
                 Email Me
               </Button>
@@ -181,7 +181,7 @@ export default function Contact() {
         <button
           id="back-to-top"
           onClick={scrollToTop}
-          className="fixed bottom-0 right-0 text-1xl text-[#666] w-auto transition-all duration-500 hover:text-darker hover:bg-dynamic font-bold hover:bg-opacity-80 
+          className="fixed bottom-0 right-0 text-1xl text-[#a3a3a3] w-auto transition-all duration-500 hover:text-darker hover:bg-dynamic font-bold hover:bg-opacity-80 
     hover:text-opacity-100 
     antialiased 
     overflow-hidden 

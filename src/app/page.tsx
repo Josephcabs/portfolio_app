@@ -33,7 +33,7 @@ export default function Home() {
 
   return (
     <>
-      <div className="flex flex-col items-center justify-center text-[#666] pb-12 ">
+      <div className="flex flex-col items-center justify-center text-[#a3a3a3] pb-12 ">
         <div className="text-2xl">
           <Terminal />
         </div>
@@ -43,7 +43,7 @@ export default function Home() {
           style={{ "--dynamic-color": screenColor } as React.CSSProperties}
           id="back-to-top"
           onClick={scrollToTop}
-          className="fixed bottom-0 right-0 text-1xl text-[#666] w-auto transition-all duration-500 hover:text-black hover:bg-dynamic font-bold hover:bg-opacity-80 
+          className="fixed bottom-0 right-0 text-1xl text-[#a3a3a3] w-auto transition-all duration-500 hover:text-black hover:bg-dynamic font-bold hover:bg-opacity-80 
     hover:text-opacity-100 
     antialiased 
     overflow-hidden 
