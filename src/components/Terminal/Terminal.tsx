@@ -27,7 +27,7 @@ const pages: Record<string, { route: string; prompt: string }> = {
   experience: {
     route: "/experience",
     prompt:
-      "Software Engineer at JPMorgan Chase and Founding Engineer at Arplans, with healthcare, government, and teaching too. Want the details? y/n",
+      "Software Engineer at JPMorgan Chase and Director of Engineering at Arplans, with healthcare, government, and teaching too. Want the details? y/n",
   },
   contact: {
     route: "/contact",

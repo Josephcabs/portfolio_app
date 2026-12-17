@@ -41,7 +41,7 @@ const skills = [
 const training = [
   "Certified ScrumMaster (CSM), Scrum Alliance, 2024–2026",
   "HackerRank Java (Basic)",
-  "Code Differently: 20-week software engineering bootcamp",
+  "Code Differently: AI full-stack software engineering bootcamp",
 ];
 
 export default function About() {

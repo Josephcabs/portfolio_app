@@ -23,9 +23,9 @@ export default function Home() {
         <div className="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div className="max-w-xl">
             <p className="text-xl leading-relaxed sm:text-2xl">
-              I&apos;m a software engineer and founding engineer. I like
-              building things that solve actual problems, and I&apos;ve done it
-              across banking, government, healthcare, and startups.
+              I&apos;m a full-stack software engineer. I like building things
+              that solve actual problems, and I&apos;ve done it across banking,
+              government, healthcare, and startups.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link

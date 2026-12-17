@@ -29,8 +29,8 @@ const roles: Role[] = [
   },
   {
     company: "Arplans",
-    title: "Founding Engineer",
-    dates: "March 2024 – Present",
+    title: "Director of Engineering & Full-Stack Engineer",
+    dates: "March 2025 – Present",
     highlights: [
       "Took the original event-management platform from a Wix concept to a working application, and built the technical foundation on my own.",
       "Turned that platform into Unify as the business moved into institutional procurement. I built vendor discovery, compliance, and payment processing end to end.",
@@ -41,7 +41,7 @@ const roles: Role[] = [
   },
   {
     company: "Delaware DTI",
-    title: "Product Specialist I",
+    title: "Software Engineer (ServiceNow Platform)",
     dates: "November 2025 – March 2026",
     group: "Department of Technology and Information",
     highlights: [
@@ -54,8 +54,8 @@ const roles: Role[] = [
   },
   {
     company: "Secured Health",
-    title: "Software Engineer & QA Engineer",
-    dates: "December 2023 – Present",
+    title: "Full-Stack Engineer & QA Tester",
+    dates: "November 2024 – Present",
     highlights: [
       "Started as a QA extern and moved into software engineering. I handle customer-requested changes to a live healthcare application used by community health workers and organizations.",
       "Took on infrastructure and architecture work for a new business model, and built early prototypes for partner conversations.",
@@ -67,9 +67,9 @@ const roles: Role[] = [
     company: "Code Differently",
     title: "Contract Software Engineer",
     dates: "December 2026 – Present",
-    earlier: "Teaching Assistant, June – November 2025 (approximate)",
+    earlier: "Tech Lead Consultant, June – November 2025",
     highlights: [
-      "Helped more than 50 learners across two cohorts with programming fundamentals, data structures, algorithms, and working through technical problems.",
+      "Helped more than 40 learners across two cohorts with programming fundamentals, data structures, algorithms, and working through technical problems.",
       "Moved between individual externship projects to help students debug, make sense of unfamiliar code, and keep going.",
       "Created Code Combat, an interactive session where students talk through algorithms and get better at explaining their thinking.",
       "Came back on contract in December 2026 to work on applications that support the organization's internal operations and community work.",
@@ -85,6 +85,13 @@ export default function Experience() {
           I&apos;ve built products from nothing, kept existing systems running,
           and helped other engineers along the way.
         </p>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          className="mt-4 inline-block font-bold underline decoration-2 underline-offset-4"
+        >
+          View my resume
+        </a>
       </PageHeader>
 
       <div className="shell py-8 md:py-12">
