@@ -1,31 +1,29 @@
 import type { Config } from "tailwindcss";
 
+// Accent-derived values are set by ColorProvider so the color picker
+// recolors the whole site.
 export default {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/lib/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
-      animation: {
-        "gradient-flow": "gradient-flow 3s ease infinite",
-      },
-      keyframes: {
-        "gradient-flow": {
-          "0%": { "background-position": "0% 50%" },
-          "50%": { "background-position": "100% 50%" },
-          "100%": { "background-position": "0% 50%" },
-        },
+      fontFamily: {
+        sans: ["var(--font-body)", "sans-serif"],
+        poster: ["var(--font-poster)", "Impact", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "monospace"],
       },
       colors: {
-        darker: "var(--darker-color)",
-        dynamic: "var(--dynamic-color)",
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-      },
-      zIndex: {
-        "1000": "1000",
+        accent: "var(--accent)",
+        "on-accent": "var(--on-accent)",
+        "accent-text": "var(--accent-text)",
+        arena: "var(--arena)",
+        ringside: "var(--ringside)",
+        chalk: "#f5f2ee",
+        muted: "#c4bcb8",
       },
     },
   },

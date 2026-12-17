@@ -3,19 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    @apply bg-black font-sans text-lg leading-relaxed text-chalk;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .poster {
+    @apply font-poster font-black uppercase;
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+  }
+
+  .text-link {
+    @apply font-semibold text-accent-text underline decoration-2 underline-offset-4 hover:text-chalk;
+  }
+
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
 }

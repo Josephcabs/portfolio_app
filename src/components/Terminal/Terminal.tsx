@@ -1,299 +1,197 @@
 "use client";
 
 import { useColor } from "@/lib/provider/ColorProvider";
-import Cookies from "js-cookie";
-import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import rgbHex from "rgb-hex";
-import { RgbColorPicker } from "react-colorful";
-import adjustBrightness from "@/lib/utils";
-import hexRgb from "hex-rgb";
-import Loader from "../Loader";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { HexColorPicker } from "react-colorful";
 
-interface RGBColor {
-  r: number;
-  g: number;
-  b: number;
-}
+const WELCOME = [
+  "Welcome to my portfolio!",
+  "Type 'help' or pick a command below.",
+];
+
+const HELP =
+  "Available commands: about, projects, contact, clear, experience, reset-color, keep-color, help";
+
+const pages: Record<string, { route: string; prompt: string }> = {
+  about: {
+    route: "/about",
+    prompt:
+      "I’m a software engineer who likes understanding how things work and why they break. Want to know more? y/n",
+  },
+  projects: {
+    route: "/repos",
+    prompt:
+      "A live procurement platform, 30,000 ServiceNow articles retired in minutes, and a few more. Want to see them? y/n",
+  },
+  experience: {
+    route: "/experience",
+    prompt:
+      "Software Engineer at JPMorgan Chase and Founding Engineer at Arplans, with healthcare, government, and teaching too. Want the details? y/n",
+  },
+  contact: {
+    route: "/contact",
+    prompt: "Have a role, a project, or a question? Want my contact info? y/n",
+  },
+};
 
 const Terminal = () => {
-  const [color, setColor] = useState<RGBColor>({ r: 220, g: 38, b: 38 });
-  const { screenColor, setScreenColor } = useColor();
-  const [gradientColors, setGradientColors] = useState({
-    lighterColor: adjustBrightness(screenColor, 20),
-    darkerColor: adjustBrightness(screenColor, -20),
-  });
+  const { screenColor, setScreenColor, saveColor, resetColor } = useColor();
   const [input, setInput] = useState("");
-  const [messages, setMessages] = useState([
-    "Welcome to my portfolio!",
-    "Type 'help' to see available commands.",
-  ]);
-  const [lastCommand, setLastCommand] = useState("");
-  const [route, setRoute] = useState("");
+  const [messages, setMessages] = useState(WELCOME);
+  const [pendingRoute, setPendingRoute] = useState<string | null>(null);
   const [showColorPicker, setShowColorPicker] = useState(false);
-  const [loading, setLoading] = useState(false);
-  //TODO - Make the color universal for the whole site. Blockers: page is serverside and component tracking is hard within the layout so possible make a client to hold all pages themselves
-
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const outputRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-
   const router = useRouter();
 
-  const handleBlur = () => {
-    if (window.innerWidth < 768) {
-      return;
-    }
-    if (inputRef.current) {
-      inputRef.current.focus();
-    }
-  };
-
-  const handleColorReset = () => {
-    setColor({ r: 220, g: 38, b: 38 });
-    setScreenColor("#" + rgbHex(220, 38, 38));
-    // setGradientColors({
-    //   lighterColor: adjustBrightness(screenColor, 20),
-    //   darkerColor: adjustBrightness(screenColor, -40),
-    // });
-  };
-
-  const handleColorChange = (newColor: RGBColor) => {
-    setColor(newColor);
-  };
-  //TODO: handle color change and common functions in utils.ts when the time comes
   useEffect(() => {
-    setScreenColor("#" + rgbHex(color.r, color.g, color.b));
-    setGradientColors({
-      lighterColor: adjustBrightness(screenColor, 20),
-      darkerColor: adjustBrightness(screenColor, -40),
-    });
-    setLoading(false);
-  }, [color, screenColor, setScreenColor]);
-
-  useEffect(() => {
-    setLoading(true);
-    const cookie = Cookies.get("userToken");
-    const { red, green, blue } = hexRgb(cookie || "#" + rgbHex(220, 38, 38));
-    setColor({ r: red, g: green, b: blue });
-    handleBlur();
+    // Skip on touch screens so the keyboard doesn't cover the page on load.
+    if (window.matchMedia("(pointer: fine)").matches) {
+      inputRef.current?.focus({ preventScroll: true });
+    }
   }, []);
 
   useEffect(() => {
-    if (window.innerWidth > 768) {
-      if (messages.length > 6) {
-        setMessages((prevMessages) => prevMessages.slice(-5));
-      }
-    } else {
-      if (messages.length > 2) {
-        setMessages((prevMessages) => prevMessages.slice(-1));
-      }
-    }
+    outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight });
   }, [messages]);
 
-  const handleInput = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    const set = ["about", "repos", "contact", "experience"];
-    if (e.key === "Enter") {
-      const userInput = input.toLowerCase().trim();
-      const newMessages = [...messages, `> ${input}`];
+  const runCommand = (raw: string) => {
+    const command = raw.toLowerCase().trim();
+    if (!command) return;
+    setInput("");
 
-      if (userInput === "") return;
-
-      switch (userInput) {
-        case "help":
-          newMessages.push(
-            "Available commands: about, projects, contact, clear, experience, reset-color, keep-color, help",
-          );
-          break;
-
-        case "reset-color":
-          newMessages.push("Color reset.");
-          Cookies.remove("userToken");
-          handleColorReset();
-          break;
-
-        case "keep-color":
-          newMessages.push("Saved color.");
-          Cookies.set("userToken", screenColor, { expires: 7, path: "/" });
-          break;
-
-        // case "set-color":
-        //   newMessages.push("Color set.");
-        //   break;
-        //TODO - add a terminal prompt for the color picker that changes inside instead of dragging the picker
-
-        case "about":
-          newMessages.push(
-            "I’m Joseph Caballero, a full-stack software engineer and founding engineer working across banking, government, healthcare, and procurement. Want the highlights? y/n",
-          );
-          setLastCommand("about");
-          setRoute("about");
-          break;
-
-        case "projects":
-          newMessages.push(
-            "From a live procurement platform to retiring 30,000 ServiceNow articles with automation. Curious about the work? y/n",
-          );
-          setLastCommand("repos");
-          setRoute("repos");
-          break;
-
-        case "contact":
-          newMessages.push(
-            "Let’s connect about engineering roles, product work, or mentoring. Want contact options? y/n",
-          );
-          setLastCommand("contact");
-          setRoute("contact");
-          break;
-
-        case "experience":
-          newMessages.push(
-            "Software Engineer at JPMorgan Chase, Founding Engineer at Arplans, plus healthcare, government, and teaching. Want the details? y/n",
-          );
-          setLastCommand("experience");
-          setRoute("experience");
-          break;
-
-        case "clear":
-          newMessages.length = 0;
-          newMessages.push(
-            "Welcome to my portfolio!",
-            "Type 'help' to see available commands.",
-          );
-          break;
-
-        // case "exit":
-        //   router.push("/");
-        //   break;
-        //TODO - Add exit command
-
-        case "y":
-          if (set.includes(lastCommand)) {
-            setLoading(true);
-            router.push(route);
-            setRoute("");
-            setLoading(false);
-          }
-          break;
-
-        case "n":
-          if (set.includes(lastCommand)) {
-            newMessages.push(
-              "Available commands: about, projects, contact, clear, experience, and reset color",
-            );
-            setRoute("");
-            setLastCommand("");
-          }
-          break;
-
-        default:
-          if (set.includes(lastCommand)) {
-            newMessages.push("Please select y or n");
-          } else {
-            newMessages.push("Command not found. Type 'help' for options.");
-          }
-          break;
-      }
-
-      setMessages(newMessages);
-      setInput("");
+    if (command === "clear") {
+      setMessages(WELCOME);
+      setPendingRoute(null);
+      return;
     }
+
+    if (pendingRoute && command === "y") {
+      router.push(pendingRoute);
+      return;
+    }
+
+    let reply: string;
+    let nextRoute: string | null = null;
+
+    if (Object.hasOwn(pages, command)) {
+      reply = pages[command].prompt;
+      nextRoute = pages[command].route;
+    } else if (command === "help" || (pendingRoute && command === "n")) {
+      reply = HELP;
+    } else if (command === "reset-color") {
+      resetColor();
+      reply = "Color reset.";
+    } else if (command === "keep-color") {
+      saveColor();
+      reply = "Color saved for 7 days.";
+    } else if (pendingRoute) {
+      reply = "Please type y or n.";
+      nextRoute = pendingRoute;
+    } else {
+      reply = "Command not found. Type 'help' for options.";
+    }
+
+    setPendingRoute(nextRoute);
+    setMessages((previous) => [...previous, `> ${raw.trim()}`, reply]);
   };
 
-  return (
-    <>
-      <h1
-        style={
-          {
-            "--dynamic-color": screenColor,
-            "--gradient-bg": `linear-gradient(to right, ${gradientColors.darkerColor}, ${screenColor}, ${gradientColors.darkerColor})`,
-            backgroundImage: "var(--gradient-bg)",
-          } as React.CSSProperties
-        }
-        className="flex items-center justify-center text-4xl font-bold py-12 bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow"
-      >
-        Terminal
-      </h1>
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    runCommand(input);
+  };
 
-      <div className="bg-black">
+  const suggestions = pendingRoute ? ["y", "n"] : Object.keys(pages);
+
+  return (
+    <section aria-label="Terminal" className="min-w-0">
+      <div
+        className="border-2 border-accent bg-black p-5 font-mono text-base leading-relaxed"
+        onClick={() => {
+          // Leave text selections alone so output can be copied.
+          if (!window.getSelection()?.toString()) inputRef.current?.focus();
+        }}
+      >
         <div
-          style={
-            {
-              "--dynamic-color": screenColor,
-              "--gradient-bg": `linear-gradient(to right, ${gradientColors.darkerColor}, ${screenColor}, ${gradientColors.darkerColor})`,
-              backgroundImage: "var(--gradient-bg)",
-            } as React.CSSProperties
-          }
-          className={
-            "overflow-y-auto text-dynamic font-mono p-6 rounded-lg shadow-lg w-full max-w-lg mx-auto mt-0 border border-dynamic transition-all bg-[length:200%_200%] duration-500 hover:bg-[#0a0a0a] hover:shadow-2xl bg-clip-text text-transparent animate-gradient-flow"
-          }
+          ref={outputRef}
+          role="log"
+          tabIndex={0}
+          aria-label="Terminal output"
+          className="h-40 overflow-y-auto"
         >
-          <div ref={messagesEndRef}>
-            {messages.map((msg, index) => (
-              <p key={index}>{msg}</p>
-            ))}
-          </div>
-          <div className="flex">
-            <span className="mr-2">$</span>
-            <input
-              ref={inputRef}
-              style={
-                {
-                  "--dynamic-color": screenColor,
-                  "--gradient-bg": `linear-gradient(to right, ${gradientColors.darkerColor}, ${screenColor}, ${gradientColors.darkerColor})`,
-                  backgroundImage: "var(--gradient-bg)",
-                } as React.CSSProperties
-              }
-              className="foto-mono bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow border-none outline-none text-dynamic w-full placeholder:w-full placeholder:text-dynamic placeholder:animate-gradient-flow placeholder:bg-[length:200%_200%] placeholder:bg-clip-text placeholder:text-transparent placeholder:border-none placeholder:outline-none"
-              value={input}
-              onBlur={handleBlur}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleInput}
-              autoFocus
-              placeholder="Type a command..."
-            />
+          {messages.map((message, index) => (
+            <p
+              key={index}
+              className={message.startsWith("> ") ? "text-accent-text" : ""}
+            >
+              {message}
+            </p>
+          ))}
+        </div>
+        <form onSubmit={handleSubmit} className="mt-3 flex gap-2">
+          <span aria-hidden="true" className="text-accent-text">
+            $
+          </span>
+          <input
+            ref={inputRef}
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+            aria-label="Terminal command"
+            placeholder="Type a command"
+            autoCapitalize="none"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            className="w-full bg-transparent caret-accent-text outline-none placeholder:text-muted"
+          />
+        </form>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-base">
+        {suggestions.map((command) => (
+          <button
+            key={command}
+            type="button"
+            onClick={() => runCommand(command)}
+            className="bg-ringside px-3 py-2 hover:bg-accent hover:text-on-accent"
+          >
+            {command}
+          </button>
+        ))}
+        <button
+          type="button"
+          aria-expanded={showColorPicker}
+          onClick={() => setShowColorPicker(!showColorPicker)}
+          className="flex items-center gap-2 px-3 py-2 font-sans text-muted hover:text-chalk sm:ml-auto"
+        >
+          <span aria-hidden="true" className="h-4 w-4 bg-accent" />
+          {showColorPicker ? "Hide colors" : "Change color"}
+        </button>
+      </div>
+
+      {showColorPicker && (
+        <div className="mt-4 flex flex-wrap items-end gap-6">
+          <HexColorPicker color={screenColor} onChange={setScreenColor} />
+          <div className="flex flex-col items-start gap-3">
+            <button
+              type="button"
+              className="text-link"
+              onClick={() => runCommand("keep-color")}
+            >
+              Save color
+            </button>
+            <button
+              type="button"
+              className="text-link"
+              onClick={() => runCommand("reset-color")}
+            >
+              Reset color
+            </button>
           </div>
         </div>
-      </div>
-
-      <div className="flex flex-col items-center justify-center ">
-        <button
-          style={
-            {
-              "--dynamic-color": screenColor,
-              "--gradient-bg": `linear-gradient(to right, ${gradientColors.darkerColor}, ${screenColor}, ${gradientColors.darkerColor})`,
-              backgroundImage: "var(--gradient-bg)",
-            } as React.CSSProperties
-          }
-          onClick={() => setShowColorPicker(!showColorPicker)}
-          className="hover:animate-pulse bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow"
-        >
-          {showColorPicker ? "Hide Color Picker" : "Show Color Picker"}
-        </button>
-        {showColorPicker && (
-          <>
-            <RgbColorPicker
-              onDrag={(newColor) => setColor(newColor as unknown as RGBColor)}
-              color={color}
-              onChange={handleColorChange}
-            />
-            <button
-              onClick={handleColorReset}
-              style={
-                {
-                  "--dynamic-color": screenColor,
-                  "--gradient-bg": `linear-gradient(to right, ${gradientColors.darkerColor}, ${screenColor}, ${gradientColors.darkerColor})`,
-                  backgroundImage: "var(--gradient-bg)",
-                } as React.CSSProperties
-              }
-              className="hover:animate-pulse bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow"
-            >
-              Reset Color
-            </button>
-          </>
-        )}
-      </div>
-      {loading && <Loader />}
-    </>
+      )}
+    </section>
   );
 };
 
