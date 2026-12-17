@@ -28,6 +28,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-app-lac-three.vercel.app"),
+  openGraph: { type: "website", siteName: "Joseph Caballero" },
+  twitter: { card: "summary_large_image" },
   title: "Joseph Caballero | Full-Stack Software Engineer",
   description:
     "Joseph Caballero is a full-stack software engineer who has worked across banking, government, healthcare, startups, and education.",
