@@ -1,258 +1,130 @@
-"use client";
-import { useColor } from "@/lib/provider/ColorProvider";
-import {
-  Button,
-  Card,
-  CardActions,
-  CardContent,
-  CardMedia,
-  Typography,
-} from "@mui/material";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
 
-export default function Repos() {
-  const { screenColor, gradientColors, opposingColor } = useColor();
-  const [isVisible, setIsVisible] = useState(false);
-  const [viewEccom, setViewEccom] = useState(false);
-  const [viewWork, setViewWork] = useState(false);
+export const metadata: Metadata = { title: "Projects | Joseph Caballero" };
 
-  const router = useRouter();
+interface Project {
+  name: string;
+  client: string;
+  pitch: string;
+  approach: string;
+  result: string;
+  link?: { href: string; label: string };
+}
 
-  const handleScroll = () => {
-    if (window.scrollY > 100) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
+const projects: Project[] = [
+  {
+    name: "Unify",
+    client: "Arplans",
+    pitch:
+      "A platform institutions use to onboard vendors, check compliance, and handle payments.",
+    approach:
+      "Full-stack web application, cloud infrastructure, authentication, access controls, payments, observability, CI/CD, end-to-end and load testing.",
+    result:
+      "Started as an event-management concept. Now it's a live platform with institutional partnerships and successful payment processing.",
+    link: { href: "https://arplans.co/unify", label: "View Unify" },
+  },
+  {
+    name: "Knowledge-Base Retirement Automation",
+    client: "Delaware DTI",
+    pitch:
+      "Retiring ServiceNow articles meant clicking through them one at a time. I automated it in bulk.",
+    approach: "ServiceNow, workflow automation.",
+    result:
+      "About 30,000 articles retired in minutes, saving an estimated 120,000 manual clicks.",
+  },
+  {
+    name: "Accessibility Integration",
+    client: "Delaware DTI",
+    pitch:
+      "The groundwork for connecting an accessibility platform to the state's ServiceNow environment.",
+    approach: "ServiceNow, JavaScript, API integration, data modeling.",
+    result:
+      "I built the API integration and the data fields it needed. Final activation was still pending when I left.",
+  },
+  {
+    name: "Code Combat",
+    client: "Code Differently",
+    pitch:
+      "Algorithm practice, but as a group. Students work through problems together instead of getting stuck alone.",
+    approach:
+      "Data structures, algorithms, guided coding, one-on-one mentorship.",
+    result:
+      "A format that can be reused with other groups. I saw students understand the material better.",
+  },
+  {
+    name: "Healthcare Software Quality",
+    client: "Secured Health",
+    pitch: "Better testing and release checks for healthcare software.",
+    approach: "Automated testing, PR validation, release validation.",
+    result: "Put QA practices in place and helped onboard incoming engineers.",
+  },
+];
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
+const [mainEvent, ...undercard] = projects;
 
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
+const ProjectDetails = ({ project }: { project: Project }) => (
+  <dl className="space-y-4">
+    <div>
+      <dt className="font-bold text-accent-text">Result</dt>
+      <dd>{project.result}</dd>
+    </div>
+    <div>
+      <dt className="font-bold text-accent-text">Approach</dt>
+      <dd className="text-muted">{project.approach}</dd>
+    </div>
+  </dl>
+);
+
+export default function Projects() {
   return (
-    <>
-      <div
-        style={
-          {
-            "--dynamic-color": screenColor,
-            "--darker-color": opposingColor,
-          } as React.CSSProperties
-        }
-        className="flex flex-col items-center justify-center text-[#666]"
-      >
-        <h1
-          style={
-            {
-              "--gradient-bg": `linear-gradient(to right, ${gradientColors.darkerColor}, ${screenColor}, ${gradientColors.darkerColor})`,
-              backgroundImage: "var(--gradient-bg)",
-            } as React.CSSProperties
-          }
-          className="flex items-center justify-center text-4xl font-bold py-12 text-4xl bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow"
-        >
-          Repositories
-        </h1>
-        <button
-          onClick={() => router.push("/")}
-          className="text-3xl left-0 text-dynamic px-6 py-2 rounded hover:bg-dynamic antialiased overflow-hidden duration-500 transition-all hover:text-darker hover:px-4 hover:bg-opacity-80 hover:text-opacity-100"
-        >
-          Back to terminal
-        </button>
-        <div className="flex flex-col md:flex-row items-center justify-center">
-          <div className="w-[90%] sm:w-[80%] md:w-[60%] flex justify-center text-4xl p-5">
-            <Card
-              className="transition-all duration-300 border-2 border-transparent hover:border-dynamic hover:shadow-lg hover:shadow-dynamic"
-              sx={{ color: "#666", backgroundColor: "#171717" }}
-            >
-              <CardMedia component="img" height="140" image="/project.png" />
-              <CardContent className="text-center text-[#666]">
-                <Typography
-                  gutterBottom
-                  className="text-3xl md:text-4xl"
-                  component="p"
-                >
-                  E-commerce Site
-                </Typography>
-                <Typography component="p" className="text-2xl md:text-3xl">
-                  In this project I was responsible for the following:
-                </Typography>
-                <Typography component="div" className="text-xl md:text-2xl">
-                  <br />
-                  <ul className="list-disc px-4 space-y-2 md:space-y-4">
-                    <li>
-                      Making api calls to get the data from the backend to
-                      display on all the pages
-                    </li>
-                    {viewEccom && (
-                      <>
-                        <li>
-                          Styling the page to make it more aesthetic and
-                          ensuring data displays properly throughout the
-                          experience
-                        </li>
-                        <li>
-                          Managed database operations, ensuring data integrity,
-                          optimization, and smooth backend interactions
-                        </li>
-                        <li>
-                          Developed key e-commerce features, including the cart,
-                          checkout, and product pages, focusing on functionality
-                          and user experience
-                        </li>
-                        <li>
-                          Identified and resolved technical issues, ensuring
-                          smooth application performance through thorough
-                          debugging and troubleshooting
-                        </li>
-                        <li>
-                          Conducted comprehensive code reviews, ensuring code
-                          quality, adherence to best practices, and seamless
-                          integration of new features
-                        </li>
-                        <li>
-                          Led the development team, facilitating collaboration,
-                          task management, and project progress to meet
-                          deadlines effectively
-                        </li>
-                      </>
-                    )}
-                  </ul>
-                  <br />
-                  <button
-                    className="hover:bg-dynamic antialiased overflow-hidden duration-500 transition-all hover:text-darker hover:px-4 hover:bg-opacity-80 hover:text-opacity-100"
-                    onClick={() => setViewEccom(!viewEccom)}
-                  >
-                    {viewEccom ? "Click to view less" : "Read More"}
-                  </button>
-                </Typography>
-              </CardContent>
-              <CardActions className="flex justify-center">
-                <Button
-                  className="hover:bg-dynamic antialiased 
-    overflow-hidden 
-    duration-500 
-    transition-all 
-    hover:text-darker
-    hover:px-4
-    hover:bg-opacity-80 
-    hover:text-opacity-100"
-                  size="small"
-                  href="https://24q4-team1.vercel.app/"
-                  target="_blank"
-                  sx={{ fontSize: "1rem", color: "#666" }}
-                >
-                  Access Project
-                </Button>
-              </CardActions>
-            </Card>
+    <main>
+      <PageHeader title="Projects">
+        <p>
+          A few things I&apos;ve worked on, what went into them, and how they
+          turned out.
+        </p>
+      </PageHeader>
+
+      <section className="bg-ringside">
+        <div className="shell grid gap-x-16 gap-y-8 py-14 md:grid-cols-2 md:py-20">
+          <div>
+            <h2 className="poster text-[clamp(5rem,14vw,10rem)]">
+              {mainEvent.name}
+            </h2>
+            <p className="mt-4 text-xl font-bold">{mainEvent.client}</p>
+            <p className="mt-4 max-w-md text-xl leading-relaxed">
+              {mainEvent.pitch}
+            </p>
+            {mainEvent.link && (
+              <a
+                href={mainEvent.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-block bg-accent px-6 py-3 text-xl font-bold text-on-accent hover:bg-chalk hover:text-black"
+              >
+                {mainEvent.link.label}
+              </a>
+            )}
           </div>
-          <div className="w-[90%] sm:w-[80%] md:w-[60%] flex justify-center text-4xl p-5">
-            <Card
-              className="transition-all duration-300 border-2 border-transparent hover:border-dynamic hover:shadow-lg hover:shadow-dynamic"
-              sx={{ maxWidth: 600, color: "#666", backgroundColor: "#171717" }}
-            >
-              <CardMedia component="img" height="140" image="/repository.png" />
-              <CardContent className="text-center text-[#666]">
-                <Typography
-                  gutterBottom
-                  className="text-3xl md:text-4xl"
-                  component="p"
-                >
-                  Code Differently Bootcamp Work
-                </Typography>
-                <Typography component="p" className="text-2xl md:text-3xl">
-                  In this repository I was responsible for the following:
-                </Typography>
-                <Typography component="div" className="text-xl md:text-2xl">
-                  <br />
-                  <br />
-                  <ul className="list-disc px-4 space-y-2 md:space-y-4">
-                    <li>Ensuring consistency and organization in my work</li>
-                    {viewWork && (
-                      <>
-                        <li>Writing clean, efficient, and maintainable code</li>
-                        <li>
-                          Conducting thorough testing to ensure code reliability
-                        </li>
-                        <li>
-                          Documenting code effectively for future
-                          maintainability
-                        </li>
-                        <li>
-                          Developing a deep understanding of project
-                          requirements
-                        </li>
-                        <li>
-                          Diagnosing and resolving technical issues efficiently
-                        </li>
-                        <li>
-                          Quickly adapting to new concepts and technologies
-                        </li>
-                        <li>
-                          Collaborating effectively with team members to achieve
-                          goals
-                        </li>
-                      </>
-                    )}
-                  </ul>
-                  <br />
-                  <button
-                    className="hover:bg-dynamic antialiased overflow-hidden duration-500 transition-all hover:text-darker hover:px-4 hover:bg-opacity-80 hover:text-opacity-100"
-                    onClick={() => setViewWork(!viewWork)}
-                  >
-                    {viewWork ? "Click to view less" : "Read More"}
-                  </button>
-                </Typography>
-              </CardContent>
-              <CardActions className="flex justify-center">
-                <Button
-                  className="hover:bg-dynamic antialiased 
-    overflow-hidden 
-    duration-500 
-    transition-all 
-    hover:text-darker
-    hover:px-4
-    hover:bg-opacity-80 
-    hover:text-opacity-100
-    text-center"
-                  size="small"
-                  href="https://github.com/code-differently/code-differently-24-q4/pulls?q=is%3Apr+author%3AjosephCabs"
-                  target="_blank"
-                  sx={{ fontSize: "1rem", color: "#666" }}
-                >
-                  View My Work In My Bootcamp
-                </Button>
-              </CardActions>
-            </Card>
+          <div className="self-end">
+            <ProjectDetails project={mainEvent} />
           </div>
         </div>
+      </section>
+
+      <div className="shell grid gap-x-16 gap-y-16 py-16 md:grid-cols-2 md:py-20">
+        {undercard.map((project) => (
+          <section key={project.name}>
+            <h2 className="poster text-5xl !leading-[0.9] md:text-6xl">
+              {project.name}
+            </h2>
+            <p className="mt-3 text-xl font-bold">{project.client}</p>
+            <p className="mb-6 mt-3">{project.pitch}</p>
+            <ProjectDetails project={project} />
+          </section>
+        ))}
       </div>
-      {isVisible && (
-        <button
-          id="back-to-top"
-          onClick={scrollToTop}
-          className="fixed bottom-0 right-0 text-1xl text-[#666] w-auto transition-all duration-500 hover:text-darker hover:bg-dynamic font-bold hover:bg-opacity-80 
-    hover:text-opacity-100 
-    antialiased 
-    overflow-hidden 
-    hover:px-4
-    hover:bg-opacity-80 
-    hover:text-opacity-100
-    "
-        >
-          Go To Top
-        </button>
-      )}
-    </>
+    </main>
   );
 }

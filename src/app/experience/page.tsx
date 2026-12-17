@@ -1,260 +1,139 @@
-"use client";
-import { useColor } from "@/lib/provider/ColorProvider";
-import {
-  Avatar,
-  Button,
-  Card,
-  CardActions,
-  CardContent,
-  CardHeader,
-  CardMedia,
-  Typography,
-} from "@mui/material";
-import { useRouter } from "next/navigation";
-import React, { useEffect, useState } from "react";
+import type { Metadata } from "next";
+import PageHeader from "@/components/PageHeader";
+
+export const metadata: Metadata = { title: "Experience | Joseph Caballero" };
+
+interface Role {
+  company: string;
+  title: string;
+  dates: string;
+  group?: string;
+  earlier?: string;
+  highlights: string[];
+  tech?: string;
+}
+
+// Ordered by relevance, not strictly by date.
+const roles: Role[] = [
+  {
+    company: "JPMorgan Chase & Co.",
+    title: "Software Engineer I",
+    dates: "April 2026 – Present",
+    group: "Consumer & Community Banking",
+    highlights: [
+      "Keep internal applications and their dependencies running, so teams have a reliable place to do user acceptance testing.",
+      "Own version upgrades and the ongoing maintenance that keeps internal systems current.",
+      "Work on customer-facing applications and help the team deliver a new product.",
+    ],
+    tech: "Java, Spring Boot, React, SQL, Dynatrace, CI/CD",
+  },
+  {
+    company: "Arplans",
+    title: "Director of Engineering & Full-Stack Engineer",
+    dates: "March 2025 – Present",
+    highlights: [
+      "Took the original event-management platform from a Wix concept to a working application, and built the technical foundation on my own.",
+      "Turned that platform into Unify as the business moved into institutional procurement. I built vendor discovery, compliance, and payment processing end to end.",
+      "Updated the cloud infrastructure, authentication, access controls, data protection, monitoring, and CI/CD to meet what institutional customers need.",
+      "Improved our end-to-end and load testing after production issues that crossed services, using monitoring and customer feedback to find the causes.",
+      "Helped decide who we hired and what we built next, while building the platform behind our institutional partnerships and live payments.",
+    ],
+  },
+  {
+    company: "Delaware DTI",
+    title: "Software Engineer (ServiceNow Platform)",
+    dates: "November 2025 – March 2026",
+    group: "Department of Technology and Information",
+    highlights: [
+      "Automated the retirement of about 30,000 ServiceNow knowledge-base articles. It ran in minutes and saved an estimated 120,000 manual clicks.",
+      "Was the only technical representative on an ADA accessibility platform integration, working out requirements and checking accessibility data across multiple state departments.",
+      "Built the JavaScript API integration and the ServiceNow data model behind it. The groundwork was done when I left, with final activation still ahead.",
+      "Improved contractor management screens and workflows, made contract-expiration emails more useful, and used business rules to automate routine tasks.",
+    ],
+    tech: "ServiceNow, JavaScript, API integrations, data modeling, workflow automation",
+  },
+  {
+    company: "Secured Health",
+    title: "Full-Stack Engineer & QA Tester",
+    dates: "November 2024 – Present",
+    highlights: [
+      "Started as a QA extern and moved into software engineering. I handle customer-requested changes to a live healthcare application used by community health workers and organizations.",
+      "Took on infrastructure and architecture work for a new business model, and built early prototypes for partner conversations.",
+      "Set up automated QA and took ownership of checking pull requests and releases.",
+      "Went from being an extern to onboarding and mentoring them, managing about three on behalf of the CTO.",
+    ],
+  },
+  {
+    company: "Code Differently",
+    title: "Contract Software Engineer",
+    dates: "December 2026 – Present",
+    earlier: "Tech Lead Consultant, June – November 2025",
+    highlights: [
+      "Helped more than 40 learners across two cohorts with programming fundamentals, data structures, algorithms, and working through technical problems.",
+      "Moved between individual externship projects to help students debug, make sense of unfamiliar code, and keep going.",
+      "Created Code Combat, an interactive session where students talk through algorithms and get better at explaining their thinking.",
+      "Came back on contract in December 2026 to work on applications that support the organization's internal operations and community work.",
+    ],
+  },
+];
 
 export default function Experience() {
-  const [view, setView] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
-  const router = useRouter();
-  const { screenColor, gradientColors, opposingColor } = useColor();
-
-  const handleScroll = () => {
-    if (window.scrollY > 100) {
-      setIsVisible(true);
-    } else {
-      setIsVisible(false);
-    }
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  function viewMore() {
-    setView(!view);
-  }
-
-  const viewLess = () => {
-    setView(!view);
-  };
   return (
-    <>
-      <div
-        style={
-          {
-            "--darker-color": opposingColor,
-            "--dynamic-color": screenColor,
-          } as React.CSSProperties
-        }
-        className="flex flex-col items-center justify-center text-[#666]"
-      >
-        <h1
-          style={
-            {
-              "--gradient-bg": `linear-gradient(to right, ${gradientColors.darkerColor}, ${screenColor}, ${gradientColors.darkerColor})`,
-              backgroundImage: "var(--gradient-bg)",
-            } as React.CSSProperties
-          }
-          className="flex items-center justify-center text-4xl font-bold py-12 text-4xl bg-[length:200%_200%] bg-clip-text text-transparent animate-gradient-flow"
+    <main>
+      <PageHeader title="Experience">
+        <p>
+          I&apos;ve built products from nothing, kept existing systems running,
+          and helped other engineers along the way.
+        </p>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          className="mt-4 inline-block font-bold underline decoration-2 underline-offset-4"
         >
-          Experience
-        </h1>
-        <button
-          onClick={() => router.push("/")}
-          className="text-3xl left-0 text-dynamic px-6 py-2 rounded hover:bg-dynamic antialiased overflow-hidden duration-500 transition-all hover:text-darker hover:px-4 hover:bg-opacity-80 hover:text-opacity-100"
-        >
-          Back to terminal
-        </button>
-        <div className="w-[90%] sm:w-[80%] md:w-[60%] flex justify-center text-4xl pb-5">
-          <Card
-            sx={{ color: "#666", backgroundColor: "#171717" }}
-            className="transition-all duration-300 border-2 border-transparent hover:border-dynamic hover:shadow-lg hover:shadow-dynamic"
+          View my resume
+        </a>
+      </PageHeader>
+
+      <div className="shell py-8 md:py-12">
+        {roles.map((role) => (
+          <section
+            key={`${role.company}-${role.title}`}
+            className="grid gap-x-12 gap-y-6 py-10 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:py-14"
           >
-            <CardHeader
-              sx={{
-                display: "flex",
-                width: "100%",
-              }}
-              avatar={
-                <Avatar
-                  sx={{ height: 100, width: 100 }}
-                  className="bg-transparent"
-                  aria-label="github"
-                  variant="circular"
-                  src="/github.png"
-                />
-              }
-            />
-            <CardMedia
-              component="img"
-              height="600"
-              image="/coding.png"
-              aria-label="coding"
-            />
-            <CardContent>
-              <Typography
-                gutterBottom
-                component="p"
-                className="text-center text-1xl md:font-bold md:text-2xl"
+            <div className="self-start md:sticky md:top-24">
+              <h2 className="poster text-5xl !leading-[0.9] md:text-6xl">
+                {role.company}
+              </h2>
+              <p className="mt-4 text-xl font-bold leading-snug">
+                {role.title}
+              </p>
+              {role.group && <p className="text-muted">{role.group}</p>}
+              <p
+                className={
+                  role.dates.includes("Present")
+                    ? "font-semibold text-accent-text"
+                    : "text-muted"
+                }
               >
-                I&apos;ve been programming since 2021 and I am always looking
-                for new challenges to improve. I have experience with React,
-                Next.js, Typescript, TailwindCSS, Redux, Node.js, Express.js,
-                MongoDB, PostMan, Github, and much more.
-                <br />
-                <br />
-                I participated in youth programs alongside Code Differently
-                which led me to enroll in an internship with JP.Morgan Chase,
-                which honed my skills as a troubleshooter and a problem solver,
-                solving any problem. I was given and tasked with the purpose of
-                learning a new e2e technology named Cypress that is still being
-                implemented to this day.
-                <br />
-                <br />
-                {!view && (
-                  <>
-                    <button
-                      className="text-1xl font-normal text-[#666] w-1/4 hover:w-2/5 antialiased transition-all duration-500 hover:px-4 hover:text-darker hover:bg-dynamic font-bold"
-                      onClick={viewMore}
-                    >
-                      Read More
-                    </button>
-                  </>
-                )}
-                {view && (
-                  <>
-                    From there I was welcomed back into Code Differently, this
-                    time as an adult, where I was placed inside of a full-stack
-                    engineer bootcamp to further improve my skills and learn new
-                    technologies, doing things such as building a full-stack
-                    application, learning new langauges and frameworks in a few
-                    days, problem solving, and troubleshooting all while
-                    maintaining a strong work ethic and over a 100%. In this
-                    program I collaberated with others and personally took upon
-                    a leadership role to ensure my peers were learning and
-                    growing as well.
-                    <br />
-                    <br />
-                    In this bootcamp, I was given an externship role with a
-                    organization called Secured Health. There I was tasked with
-                    Quality Assurance testing using cypress, I eventually used
-                    my knowledge and troubleshooting to code full-stack and to
-                    bring in competent work that lived up to company standards
-                    and expectations. I was able to integrate myself into the
-                    organization and learn grew as a developer.
-                    <br />
-                    <br />I continue making sites and building upon what i
-                    currently have to never stop growing and to apply what I
-                    apply to boxing, a strong will and determination.
-                    <br />
-                    <br />
-                    <button
-                      onClick={viewLess}
-                      className="text-1xl font-normal text-[#666] w-[200px] hover:w-[250px] transition-all duration-500 hover:px-4 hover:text-darker hover:bg-dynamic font-bold"
-                    >
-                      Click to view less
-                    </button>
-                  </>
-                )}
-              </Typography>
-            </CardContent>
-            <CardActions className="flex justify-center">
-              <Button
-                href="https://github.com/Josephcabs"
-                target="_blank"
-                size="small"
-                className="hover:bg-dynamic antialiased 
-    overflow-hidden 
-    duration-500 
-    transition-all 
-    hover:text-darker
-    hover:px-4
-    hover:bg-opacity-80 
-    hover:text-opacity-100"
-                sx={{ fontSize: "1rem", color: "#666" }}
-              >
-                View My Github
-              </Button>
-            </CardActions>
-          </Card>
-        </div>
-        <div className="w-[90%] sm:w-[80%] md:w-[60%] flex justify-center text-4xl pb-5">
-          <Card
-            sx={{ color: "#666", backgroundColor: "#171717" }}
-            className="transition-all duration-300 border-2 border-transparent hover:border-dynamic hover:shadow-lg hover:shadow-dynamic"
-          >
-            <CardHeader
-              sx={{
-                display: "flex",
-                width: "100%",
-              }}
-              avatar={
-                <Avatar
-                  sx={{ height: 100, width: 100 }}
-                  className="bg-transparent"
-                  aria-label="github"
-                  variant="circular"
-                  src="/resume.png"
-                />
-              }
-            />
-            <CardContent>
-              <Typography
-                gutterBottom
-                component="p"
-                className="text-center text-1xl md:font-bold md:text-2xl"
-              >
-                Here is my Resume for more
-              </Typography>
-            </CardContent>
-            <CardActions className="flex justify-center">
-              <Button
-                href="/resume.pdf"
-                target="_blank"
-                size="small"
-                className="hover:bg-dynamic antialiased 
-    overflow-hidden 
-    duration-500 
-    transition-all 
-    hover:text-darker
-    hover:px-4
-    hover:bg-opacity-80 
-    hover:text-opacity-100"
-                sx={{ fontSize: "1rem", color: "#666" }}
-              >
-                View My Resume
-              </Button>
-            </CardActions>
-          </Card>
-        </div>
+                {role.dates}
+              </p>
+              {role.earlier && (
+                <p className="mt-2 text-muted">{role.earlier}</p>
+              )}
+            </div>
+            <div className="max-w-2xl">
+              <ul className="list-disc space-y-4 pl-5 marker:text-accent-text">
+                {role.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+              {role.tech && (
+                <p className="mt-6 pl-5 text-muted">Built with {role.tech}.</p>
+              )}
+            </div>
+          </section>
+        ))}
       </div>
-      {isVisible && (
-        <button
-          id="back-to-top"
-          onClick={scrollToTop}
-          className="fixed bottom-0 right-0 text-1xl text-[#666] w-auto transition-all duration-500 hover:text-darker hover:bg-dynamic font-bold hover:bg-opacity-80 
-    hover:text-opacity-100 
-    antialiased 
-    overflow-hidden 
-    hover:px-4
-    hover:bg-opacity-80 
-    hover:text-opacity-100
-    "
-        >
-          Go To Top
-        </button>
-      )}
-    </>
+    </main>
   );
 }
